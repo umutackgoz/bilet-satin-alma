@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: bilet-app
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+
+      - ./database:/var/www/html/database
+      
+    user: "1000:1000"
+    environment:
+      - APACHE_DOCUMENT_ROOT=/var/www/html
+    networks:
+      - bilet-network
+    restart: unless-stopped
+
+networks:
+  bilet-network:
+    driver: bridge
